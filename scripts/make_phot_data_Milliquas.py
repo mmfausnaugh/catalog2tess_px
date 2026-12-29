@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-import scipy as sp
+import numpy as np
 import os
 import sys
 sys.path.insert(0, os.path.abspath(   os.path.dirname(__file__)) + '/..') 
@@ -59,7 +59,7 @@ def main():
                 mask = mag_mask & ccd_mask & row_mask & col_mask
                 
                 
-                l2 = sp.array([i.replace(' ', '_') for i in cat.name])
+                l2 = np.array([i.replace(' ', '_') for i in cat.name])
 
                 #make the file
                 outdir = os.path.join(args.outdir,'sector{:02d}'.format(sector),'cam'+str(cam)+'_ccd'+str(ccd))

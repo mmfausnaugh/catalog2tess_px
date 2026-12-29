@@ -1,4 +1,4 @@
-import scipy as sp
+import numpy as np
 from astropy.time import Time
 import sys
 import os
@@ -16,9 +16,9 @@ class GaiaCsv(Catalog):
       
 
     def __init__(self, ifile, ignore_image_buffer=False):
-        id_use = sp.genfromtxt(ifile,dtype=sp.uint64,usecols=(0))
+        id_use = np.genfromtxt(ifile,dtype=np.uint64,usecols=(0))
 
-        d = sp.genfromtxt(ifile,usecols=(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20))
+        d = np.genfromtxt(ifile,usecols=(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20))
 
         ra = d[:,0]
         dec = d[:,2]

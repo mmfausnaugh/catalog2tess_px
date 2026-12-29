@@ -1,5 +1,4 @@
 import numpy as np
-import scipy as sp
 from subprocess import call, check_call, Popen, PIPE
 import os
 

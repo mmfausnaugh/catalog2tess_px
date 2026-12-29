@@ -180,7 +180,7 @@ for s in active_sectors:
                 try:
                     json_data2 = json.loads(response.text)
                     json_data2 = json_data2['data']
-                    m = np.in1d(catname, obj)
+                    m = np.isin(catname, obj)
 
                     if json_data2['object_type']['name']  is not  None:
                         obj_type = json_data2['object_type']['name'].replace(' ','')

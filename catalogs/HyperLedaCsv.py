@@ -1,5 +1,4 @@
 import numpy as np
-import scipy as sp
 from astropy.time import Time
 import sys
 import os

@@ -1,4 +1,4 @@
-import scipy as sp
+import numpy as np
 import matplotlib.pyplot as plt
 from astropy.io import fits
 import glob
@@ -12,10 +12,10 @@ for ii in range(26):
     flist = glob.glob('s{:02d}/*'.format(ii+1))
     for f in flist:
         try:
-            ra,dec = sp.genfromtxt(f,unpack=1,usecols=(5,6),delimiter=',')
+            ra,dec = np.genfromtxt(f,unpack=1,usecols=(5,6),delimiter=',')
             ra *= 180.0/12.0
         except:
             continue
-        ax1.scatter(ra*sp.pi/180 - sp.pi, dec*sp.pi/180,color=colors[ii])
+        ax1.scatter(ra*np.pi/180 - np.pi, dec*np.pi/180,color=colors[ii])
 
 plt.show()
