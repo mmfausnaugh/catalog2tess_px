@@ -9,11 +9,12 @@
 # To turn it off:   launchctl bootout gui/$(id -u)/tns; rm ~/Library/LaunchAgents/tns.plist
 # The log is /tmp/tns.log
 
+python="$1"      #path to python, set in tns.plist
 cd "$(dirname "$0")"
 echo "=== started $(date)"
 
-"$1" TNS_check_classification.py > reclass_list
+"$python" TNS_check_classification.py > reclass_list
 #./remove_objects.sh      #uncomment to drop reclassified objects, so the scraper adds them back updated
-"$1" -u TNS_scraper.py | grep -v api_key      #keeps the API key out of the log
+"$python" -u TNS_scraper.py | grep -v api_key      #keeps the API key out of the log
 
 echo "=== finished $(date)"
