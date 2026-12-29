@@ -23,6 +23,17 @@ def get_inputs(args):
     return parser.parse_args()
 
 
+def get_catfile(sector, cam):
+    """Path of the TNS list for one sector and camera."""
+    catdir = os.path.join(
+        os.path.abspath( os.path.dirname(__file__)),
+        '..', 'TNS')
+    catfile = 's{s_use:02d}/sector{s_use:d}_cam{cam:d}_transients.txt'.format(
+        s_use = sector,
+        cam   = cam )
+    return os.path.normpath(os.path.join(catdir, catfile))
+
+
 def main():
 
     args = get_inputs(sys.argv[1:])
@@ -32,18 +43,19 @@ def main():
     else:
         cam_use = args.cam
         ccd_use = args.ccd
+    missing = []
     for sector in args.sector:        
         for cam in cam_use:
-            for ccd in ccd_use:
-                #find the catalog file
-                catdir = os.path.join(
-                    os.path.abspath( os.path.dirname(__file__)),
-                    '../TNS/')
-                catfile = 's{s_use:02d}/sector{s_use:d}_cam{cam:d}_transients.txt'.format(
-                    s_use = sector,
-                    cam   = cam )
-                catfile = os.path.join(catdir, catfile)
+            #find the catalog file
+            catfile = get_catfile(sector, cam)
+            if not os.path.isfile(catfile):
+                print('WARNING: no TNS list for sector {:d}, camera {:d}; skipping. '
+                      'Expected {}. Run TNS/TNS_scraper.py for this sector to create it.'.format(
+                          sector, cam, catfile), file=sys.stderr)
+                missing.append((sector, cam))
+                continue
 
+            for ccd in ccd_use:
                 #instantiate the catalog object
                 cat = TNS(catfile)
                 
@@ -70,6 +82,12 @@ def main():
                                    cat.ccdrow[mask],
                                    cat.obj_name[mask],
                                    outdir, 'lc_discovery' )      
+
+    #finish everything that has a list, but let the caller know it was incomplete
+    if missing:
+        sys.exit('ERROR: {:d} TNS list(s) missing: {}'.format(
+            len(missing),
+            ', '.join('s{:d} cam{:d}'.format(s, c) for s, c in missing)))
 
 
 if __name__ == '__main__':
