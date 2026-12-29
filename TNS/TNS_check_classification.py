@@ -122,8 +122,8 @@ def get_file(url):                                                   #
 
 
 
-#active_sectors = np.r_[8]
-active_sectors = [102]
+active_sectors = np.r_[102:107]
+#active_sectors = [102]
 
 
 if len(sys.argv) > 2:

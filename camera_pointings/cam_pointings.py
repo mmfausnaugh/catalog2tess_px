@@ -1,4 +1,12 @@
 
+#I have pointings for sectors 1--134, which is cycles 1--10.
+#but, the file was made in cycle 8, so unclear if there are modifications for cycle 9 or 10.
+#can confirm on the website that at least cycle 9 is the same.
+#https://tess.mit.edu/tess-year-9-observations/
+#but note they have removed the long-term plan.
+
+#remember that the as flown coordinates are put into coords.py, these are just to get centers of field for querying TNS
+
 cam1 = [(324.5670, -33.1730),
         (352.0795, -23.0645),
         (17.1728,  -12.2229),
@@ -124,6 +132,7 @@ cam1 = [(324.5670, -33.1730),
         (308.4059,-44.9984),
         (338.9243,-36.3323),
         (5.2315,-25.5460),
+        #cycle 9, s108
         (29.2624,-15.2145),
         (52.5747,-7.2018),
         (75.8829,-2.6920),
@@ -138,6 +147,7 @@ cam1 = [(324.5670, -33.1730),
         (286.8554,26.9133),
         (304.5204,31.1181),
         (322.7367,38.0073),
+        #cycle 10, s122
         (342.7119,47.3283),
         (7.2731,58.3590),
         (44.4042,68.7934),
