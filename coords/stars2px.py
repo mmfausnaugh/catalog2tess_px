@@ -470,8 +470,8 @@ class Levine_FPG():
             ra and dec to pixel coords mapping
         """
         nStar = len(ras)
-        inCamera = np.zeros((nStar,), dtype=np.int)
-        ccdNum = np.zeros((nStar,), dtype=np.int)
+        inCamera = np.zeros((nStar,), dtype=int)
+        ccdNum = np.zeros((nStar,), dtype=int)
         fitsxpos = np.zeros((nStar,), dtype=np.double)
         fitsypos = np.zeros((nStar,), dtype=np.double)
         ccdxpos = np.zeros((nStar,), dtype=np.double)
@@ -508,20 +508,20 @@ class Levine_FPG():
         
 class TESS_Spacecraft_Pointing_Data:
     #Hard coded spacecraft pointings by Sector
-    sectors = np.arange(1,14, dtype=np.int)
+    sectors = np.arange(1,14, dtype=int)
     ras = np.array([352.6844,16.5571,36.3138,55.0070,73.5382, \
                     92.0096,110.2559,128.1156,145.9071,\
-                    165.0475,189.1247,229.5885,298.6671], dtype=np.float)
+                    165.0475,189.1247,229.5885,298.6671], dtype=float)
     decs = np.array([ -64.8531,-54.0160,-44.2590,-36.6420, -31.9349, \
                      -30.5839,-32.6344,-37.7370,-45.3044, \
-                     -54.8165,-65.5369,-75.1256,-76.3281], dtype=np.float)
+                     -54.8165,-65.5369,-75.1256,-76.3281], dtype=float)
     rolls = np.array([-137.8468,-139.5665,-146.9616,-157.1698,-168.9483, \
                       178.6367, 166.4476,155.3091,145.9163,\
-                      139.1724,138.0761,153.9773,-161.0622], dtype=np.float)
+                      139.1724,138.0761,153.9773,-161.0622], dtype=float)
     # Which hemisphere is pointing; +1==South ; -1==North
-    hemis = np.array([1,1,1,1,1,1,1,1,1,1,1,1,1], dtype=np.int)
+    hemis = np.array([1,1,1,1,1,1,1,1,1,1,1,1,1], dtype=int)
     # Actual observed pointings versus TBD/predicted pointings
-    obsPoint = np.array([1,1,1,0,0,0,0,0,0,0,0,0,0], dtype=np.int)
+    obsPoint = np.array([1,1,1,0,0,0,0,0,0,0,0,0,0], dtype=int)
     
     def __init__(self, trySector=None, fpgParmFileList=None):
         # Convert S/C boresite pointings to ecliptic coords for each camera
@@ -535,10 +535,10 @@ class TESS_Spacecraft_Pointing_Data:
             self.hemis = self.hemis[idx]
             self.obsPoint = self.obsPoint[idx]
         nPoints = len(self.sectors)
-        self.camEclipLat = np.zeros((4, nPoints), dtype=np.float)
-        self.camEclipLon = np.zeros((4, nPoints), dtype=np.float)
-        self.camRa = np.zeros((4, nPoints), dtype=np.float)
-        self.camDec = np.zeros((4, nPoints), dtype=np.float)
+        self.camEclipLat = np.zeros((4, nPoints), dtype=float)
+        self.camEclipLon = np.zeros((4, nPoints), dtype=float)
+        self.camRa = np.zeros((4, nPoints), dtype=float)
+        self.camDec = np.zeros((4, nPoints), dtype=float)
         # Convert S/C boresite ra and dec to ecliptic coords
         for iPnt in range(nPoints):
             scCoords = SkyCoord(self.ras[iPnt], self.decs[iPnt], unit='deg')
@@ -577,12 +577,12 @@ class target_info:
         self.dec = 0.0
         self.eclipLong = 0.0
         self.eclipLat = 0.0
-        self.sectors = np.array([], dtype=np.int)
-        self.onSiliconFlag = np.array([], dtype=np.int)
-        self.possibleOnSiliconFlag = np.array([], dtype=np.int)
-        self.cameras = np.array([], dtype=np.int)
-        self.xpxs = np.array([], dtype=np.float)
-        self.ypxs = np.array([], dtype=np.float)
+        self.sectors = np.array([], dtype=int)
+        self.onSiliconFlag = np.array([], dtype=int)
+        self.possibleOnSiliconFlag = np.array([], dtype=int)
+        self.cameras = np.array([], dtype=int)
+        self.xpxs = np.array([], dtype=float)
+        self.ypxs = np.array([], dtype=float)
 
 def make_target_objects(tic, ra, dec):
     starList = []
@@ -721,8 +721,8 @@ if __name__ == '__main__':
     if not (args.coord is None):
         nTarg = 1
         starTics = np.array([0], dtype=np.int32)
-        starRas = np.array([args.coord[0]], dtype=np.float)
-        starDecs = np.array([args.coord[1]], dtype=np.float)
+        starRas = np.array([args.coord[0]], dtype=float)
+        starDecs = np.array([args.coord[1]], dtype=float)
     else:
         if not (args.inputFile is None): # Check for input file list next
             # Read in star positions in input

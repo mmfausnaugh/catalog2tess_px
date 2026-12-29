@@ -242,7 +242,7 @@ for s in active_sectors:
                             obj = data[1].replace('"','')
                             prefix, obj = obj.split()
                             #do not write if it is already in the catalog
-                            if any(np.in1d(catname, str(obj))):
+                            if any(np.isin(catname, str(obj))):
                                 continue
 
                             times = data[20].replace('"','')

@@ -1,0 +1,8 @@
+# Each range runs from the oldest version checked (on Python 3.8) to the newest
+# (on Python 3.13). Raise an upper limit after checking a newer version.
+numpy>=1.19.5,<=2.6.0
+astropy>=5.1.1,<=8.0.3
+pandas>=1.4.4,<=3.1.2         # KELT and Fermi catalogs
+matplotlib>=3.6.3,<=3.11.2    # split_cameras.py and plot_split_cats.py
+requests>=2.32.4,<=2.34.2     # TNS scripts
+tqdm>=4.70.1,<=4.70.2         # count_transients

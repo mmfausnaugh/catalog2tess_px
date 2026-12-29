@@ -1,4 +1,4 @@
-import scipy as sp
+import numpy as np
 import matplotlib.pyplot as plt
 from astropy.io import fits
 from copy import deepcopy
@@ -15,10 +15,10 @@ d = fits.open('DR16Q_v4.fits')
 ra = d[1].data['RA']
 dec = d[1].data['DEC']
 #put in cartesian coords, get unit vector.  radius = 1.0
-x = sp.cos(dec*sp.pi/180.0)*sp.cos(ra*sp.pi/180.0)
-y = sp.cos(dec*sp.pi/180.0)*sp.sin(ra*sp.pi/180.0)
-z = sp.sin(dec*sp.pi/180.0)
-norm = sp.sqrt(x**2 + y**2 + z**2)
+x = np.cos(dec*np.pi/180.0)*np.cos(ra*np.pi/180.0)
+y = np.cos(dec*np.pi/180.0)*np.sin(ra*np.pi/180.0)
+z = np.sin(dec*np.pi/180.0)
+norm = np.sqrt(x**2 + y**2 + z**2)
 x /= norm
 y /= norm
 z /= norm
@@ -37,10 +37,10 @@ for jj,cam in enumerate(cams):
         ra1,dec1 = cam[ii]
         print(ra1,dec1, ii, jj)
         #put in cartesian coords, get unit vector.  radius = 1.0
-        x1 = sp.cos(dec1*sp.pi/180.0)*sp.cos(ra1*sp.pi/180.0)
-        y1 = sp.cos(dec1*sp.pi/180.0)*sp.sin(ra1*sp.pi/180.0)
-        z1 = sp.sin(dec1*sp.pi/180.0)
-        norm = sp.sqrt(x1**2 + y1**2 + z1**2)
+        x1 = np.cos(dec1*np.pi/180.0)*np.cos(ra1*np.pi/180.0)
+        y1 = np.cos(dec1*np.pi/180.0)*np.sin(ra1*np.pi/180.0)
+        z1 = np.sin(dec1*np.pi/180.0)
+        norm = np.sqrt(x1**2 + y1**2 + z1**2)
         x1 /= norm
         y1 /= norm
         z1 /= norm
@@ -48,8 +48,8 @@ for jj,cam in enumerate(cams):
 
 
         dot_product = x1*x + y1*y + z1*z
-        theta1 = sp.arccos(dot_product)
-        m1 = (theta1 >= 0.0) & (theta1 < 18*sp.pi/180.0)
+        theta1 = np.arccos(dot_product)
+        m1 = (theta1 >= 0.0) & (theta1 < 18*np.pi/180.0)
 
         dout = deepcopy(d)
         dout[1].data = dout[1].data[m1]

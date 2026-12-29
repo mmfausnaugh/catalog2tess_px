@@ -1,4 +1,4 @@
-import scipy as sp
+import numpy as np
 from astropy.time import Time
 from astropy.io import fits
 import sys
@@ -87,25 +87,25 @@ class SDSSfits(Catalog):
         
         for i in data['Z_PCA']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['Z_PCA_ER']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['N_SPEC_SDSS']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['N_SPEC_BOSS']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['N_SPEC']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['BI_CIV']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
         for i in data['ERR_BI_CIV']:
             if i == -1:
-                i == sp.isnan
+                i == np.isnan
 
         
         ra = data['RA']
