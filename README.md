@@ -6,3 +6,6 @@ xcode-select --install
 To install, clone the git repo, and run
 `bash compile_fpg.sh`
 
+Then install the Python packages (`requirements.txt` lists the versions that were checked):
+`python3 -m pip install -r requirements.txt`
+

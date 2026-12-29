@@ -147,8 +147,8 @@ def get_file(url):                                                   #
 #active_sectors = np.r_[49,50,51]
 
 #starting in S52, modified to only pull transients from within the last 3 months of sector start
-#active_sectors = np.r_[1:76]
-active_sectors=[103,104,105,106,107]
+#active_sectors = np.r_[108:113]
+active_sectors=[98,106, 107 ]
 #these are imported from catalog2tess_px/camera_pointings/cam_pointings.py
 cams = [cam_pointings.cam1, 
         cam_pointings.cam2, 
@@ -242,7 +242,7 @@ for s in active_sectors:
                             obj = data[1].replace('"','')
                             prefix, obj = obj.split()
                             #do not write if it is already in the catalog
-                            if any(np.in1d(catname, str(obj))):
+                            if any(np.isin(catname, str(obj))):
                                 continue
 
                             times = data[20].replace('"','')

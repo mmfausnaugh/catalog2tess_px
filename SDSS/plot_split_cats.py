@@ -1,4 +1,4 @@
-import scipy as sp
+import numpy as np
 import matplotlib.pyplot as plt
 from astropy.io import fits
 import glob
@@ -13,6 +13,6 @@ for ii in range(13):
         ra = d[1].data['RA']
         dec = d[1].data['DEC']
 
-        ax1.scatter(ra*sp.pi/180 - sp.pi, dec*sp.pi/180,color=colors[ii])
+        ax1.scatter(ra*np.pi/180 - np.pi, dec*np.pi/180,color=colors[ii])
 
 plt.show()
