@@ -1,1 +1,5 @@
 reclass_list
+api_key.txt
+.last_update
+.update_lock
+*.part
