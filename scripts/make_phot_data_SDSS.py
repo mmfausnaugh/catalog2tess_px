@@ -15,7 +15,7 @@ def get_inputs(args):
     parser.add_argument('--sector', type=int, nargs="*", help="Sector Number (for start/stop time")
     parser.add_argument('--mag', type=float, default=20.0, help="Magnitude limit: collect all sources brighter than this value (default = 20)")
     parser.add_argument('--outdir',default='./', help="Output directory stem: phot.data appears in subdirs sectorP/camN_ccdM")
-    parser.add_argument('--redshift', default= 0, help= "Only select objects at this redshift or larger.")
+    parser.add_argument('--redshift', type=float, default=0.0, help= "Only select objects at this redshift or larger.")
     parser.add_argument('--doall', action='store_true', help="If set, do all cams and CCDs in the sectors")
     parser.add_argument('--savecoords', action='store_true', help="If set, save a file with RA/DEC of all observable objects")
 
@@ -40,8 +40,8 @@ def main():
                 path1 = os.path.abspath(__file__)
                 path2 = os.path.split(path1)
                 path3 = os.path.split(path2[0])
-                pathfinal = path3[0] + "/SDSS_DR14/"
-                catfile = 's{s_use:02d}/SDSS_DR14_s{s_use:02d}_cam{cam:d}.fits'.format(
+                pathfinal = path3[0] + "/SDSS/"
+                catfile = 's{s_use:02d}/SDSS_DR16_s{s_use:02d}_cam{cam:d}.fits'.format(
                         s_use = sector,
                         cam   = cam )
                 catfile = os.path.join(pathfinal, catfile)
