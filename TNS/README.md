@@ -7,8 +7,11 @@ are added, and known ones are refreshed, so new classifications come in too.
 It needs `api_key.txt` in this directory.
 
     python update_tns.py --dry-run     # show which sectors would be updated
-    python update_tns.py               # update them (takes about an hour)
+    python update_tns.py               # update them
     python update_tns.py 107 108       # update particular sectors
+
+It searches as fast as the limits that TNS reports with each answer allow, or every
+31 seconds if TNS does not report them. The log shows which.
 
 ## On a schedule (macOS)
 

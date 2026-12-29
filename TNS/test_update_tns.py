@@ -8,6 +8,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tns_list
 import tns_query
+import tns_rate
 import update_tns
 
 
@@ -38,16 +39,29 @@ class TestUpdate(unittest.TestCase):
             tns_query.parse_tsv('<html>Too many requests</html>')
 
     def test_search_reads_all_pages(self):
-        names = ['AT 2026x{}'.format(i) for i in range(tns_query.PAGE_SIZE + 1)]
-        rows = [tns_row(n) for n in names]
-        pages = [tsv(*rows[:-1]), tsv(rows[-1])]
-        original = tns_query._post
-        tns_query._post = lambda url, key: pages.pop(0)
-        try:
-            found = tns_query.search(1, 2, date(2026, 1, 1), date(2026, 2, 1), 'key')
-        finally:
-            tns_query._post = original
-        self.assertEqual([r['Name'] for r in found], names)
+        #whether TNS sends 100 rows per page or only 50
+        for size in (50, 100):
+            names = ['AT 2026x{}'.format(i) for i in range(2 * size + 1)]
+            rows = [tns_row(n) for n in names]
+            pages = [tsv(*rows[i:i + size]) for i in (0, size, 2 * size)]
+            original = tns_query._post
+            tns_query._post = lambda url, key: pages.pop(0)
+            try:
+                found = tns_query.search(1, 2, date(2026, 1, 1), date(2026, 2, 1), 'key')
+            finally:
+                tns_query._post = original
+            self.assertEqual([r['Name'] for r in found], names)
+
+    def test_wait_time(self):
+        def headers(left, cone_left):
+            return {'x-rate-limit-remaining': left, 'x-rate-limit-reset': '20',
+                    'x-cone-rate-limit-remaining': cone_left, 'x-cone-rate-limit-reset': '40'}
+        self.assertEqual(tns_rate.wait_time(headers('9', '5')), 0)
+        self.assertEqual(tns_rate.wait_time(headers('0', '5')), 21)
+        self.assertEqual(tns_rate.wait_time(headers('9', '1')), 41)
+        self.assertEqual(tns_rate.wait_time(headers('9', 'Exceeded')), 41)
+        self.assertEqual(tns_rate.wait_time({}), tns_rate.FALLBACK)
+        self.assertEqual(tns_rate.wait_time({}, refused=True), 61)
 
     def test_merge_file(self):
         with tempfile.TemporaryDirectory() as tmp:
