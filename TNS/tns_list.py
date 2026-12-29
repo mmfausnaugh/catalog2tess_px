@@ -22,12 +22,18 @@ def _redshift(value):
 
 def format_row(d):
     """Turn one row of the TNS tsv into (name, line of the list)."""
-    prefix, name = d[1].split()
+    prefix, name = d['Name'].split()
     return name, ROW % (
-        prefix, name, _clean(d[8], 'None', '_'), _clean(d[12], 'None', '-'),
-        d[2], d[3], d[20].strip(), _clean(d[4], 'Unclassified'),
-        _clean(d[18], 'nan'), _clean(d[19], 'None'), _redshift(d[5]),
-        _clean(d[6], 'None'), _redshift(d[7]), _clean(d[24], 'None'))
+        prefix, name,
+        _clean(d['Reporting Group/s'], 'None', '_'),
+        _clean(d['Disc. Internal Name'], 'None', '-'),
+        d['RA'], d['DEC'], d['Discovery Date (UT)'].strip(),
+        _clean(d['Obj. Type'], 'Unclassified'),
+        _clean(d['Discovery Mag/Flux'], 'nan'),
+        _clean(d['Discovery Filter'], 'None'),
+        _redshift(d['Redshift']),
+        _clean(d['Host Name'], 'None'), _redshift(d['Host Redshift']),
+        _clean(d['Discovery Bibcode'], 'None'))
 
 
 def merge(lines, rows):

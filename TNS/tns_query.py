@@ -9,10 +9,14 @@ import urllib.request
 URL = 'https://www.wis-tns.org/search'
 USER_AGENT = 'tns_marker{"tns_id":54047,"type": "bot", "name":"tess1"}'
 RADIUS_DEG = 20
-PAGE_SIZE = 1000
-MAX_PAGES = 50
-PAUSE = 60.0     #seconds between requests, to stay under the TNS rate limit
+PAGE_SIZE = 50   #TNS sends at most 50 rows per page, even if asked for more
+MAX_PAGES = 200
+PAUSE = 31.0     #seconds between requests, to stay under the TNS rate limit
 RETRIES = 4
+COLUMNS = ('ID', 'Name', 'RA', 'DEC', 'Obj. Type', 'Redshift', 'Host Name',
+           'Host Redshift', 'Reporting Group/s', 'Disc. Internal Name',
+           'Discovery Mag/Flux', 'Discovery Filter', 'Discovery Date (UT)',
+           'Discovery Bibcode')
 
 
 class TNSError(Exception):
@@ -53,14 +57,14 @@ def _post(url, api_key):
 
 
 def parse_tsv(text):
-    """Return the data rows of a TNS tsv page, as lists of strings."""
+    """Return the rows of a TNS tsv page, as dictionaries keyed by column name."""
     if not text.strip():
         return []
-    rows = list(csv.reader(io.StringIO(text), delimiter='\t'))
-    #an error or maintenance page must not look like "no transients"
-    if rows[0][:2] != ['ID', 'Name']:
+    reader = csv.DictReader(io.StringIO(text), delimiter='\t')
+    #an error page, or a change of format, must not look like "no transients"
+    if not set(COLUMNS) <= set(reader.fieldnames):
         raise TNSError('unexpected answer from TNS: ' + repr(text[:80]))
-    return [r for r in rows[1:] if len(r) > 24]
+    return list(reader)
 
 
 def search(ra, dec, date_start, date_end, api_key):
@@ -72,9 +76,9 @@ def search(ra, dec, date_start, date_end, api_key):
             'date_end[date]': date_end.isoformat(),
             'ra': ra, 'decl': dec, 'radius': RADIUS_DEG, 'coords_unit': 'deg',
             'num_page': PAGE_SIZE, 'page': page, 'format': 'tsv'})
-        new = {r[0]: r for r in parse_tsv(_post(URL + '?' + query, api_key))
-               if r[0] not in found}
-        if not new:
+        rows = parse_tsv(_post(URL + '?' + query, api_key))
+        n_before = len(found)
+        found.update((r['ID'], r) for r in rows)
+        if len(rows) < PAGE_SIZE or len(found) == n_before:
             return list(found.values())
-        found.update(new)
     raise TNSError('more than {} pages of results'.format(MAX_PAGES))

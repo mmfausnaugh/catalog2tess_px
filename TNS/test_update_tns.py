@@ -12,16 +12,19 @@ import update_tns
 
 
 def tns_row(name='AT 2026abc', obj_type='', redshift='', mag='19.5', remarks=''):
-    row = [''] * 26
-    row[0], row[1], row[2], row[3] = name, name, '01:00:00.0', '-20:00:00.0'
-    row[4], row[5], row[8], row[12] = obj_type, redshift, 'ZTF, ATLAS', 'ZTF26a, ATLAS26b'
-    row[18], row[19], row[20], row[22] = mag, 'g-ZTF', '2026-12-01 01:02:03.000', remarks
+    row = dict.fromkeys(tns_query.COLUMNS + ('Remarks',), '')
+    row.update({
+        'ID': name, 'Name': name, 'RA': '01:00:00.0', 'DEC': '-20:00:00.0',
+        'Obj. Type': obj_type, 'Redshift': redshift, 'Remarks': remarks,
+        'Reporting Group/s': 'ZTF, ATLAS', 'Disc. Internal Name': 'ZTF26a, ATLAS26b',
+        'Discovery Mag/Flux': mag, 'Discovery Filter': 'g-ZTF',
+        'Discovery Date (UT)': '2026-12-01 01:02:03.000'})
     return row
 
 
 def tsv(*rows):
-    header = ['ID', 'Name'] + ['x'] * 24
-    return ''.join('\t'.join('"%s"' % v for v in r) + '\r\n' for r in [header] + list(rows))
+    lines = [tns_row().keys()] + [r.values() for r in rows]
+    return '\n'.join('\t'.join('"%s"' % v for v in line) for line in lines)
 
 
 class TestUpdate(unittest.TestCase):
@@ -35,14 +38,16 @@ class TestUpdate(unittest.TestCase):
             tns_query.parse_tsv('<html>Too many requests</html>')
 
     def test_search_reads_all_pages(self):
-        pages = [tsv(tns_row('AT 1a'), tns_row('AT 1b')), tsv(tns_row('AT 1c')), tsv()]
+        names = ['AT 2026x{}'.format(i) for i in range(tns_query.PAGE_SIZE + 1)]
+        rows = [tns_row(n) for n in names]
+        pages = [tsv(*rows[:-1]), tsv(rows[-1])]
         original = tns_query._post
         tns_query._post = lambda url, key: pages.pop(0)
         try:
             found = tns_query.search(1, 2, date(2026, 1, 1), date(2026, 2, 1), 'key')
         finally:
             tns_query._post = original
-        self.assertEqual([r[1] for r in found], ['AT 1a', 'AT 1b', 'AT 1c'])
+        self.assertEqual([r['Name'] for r in found], names)
 
     def test_merge_file(self):
         with tempfile.TemporaryDirectory() as tmp:
